@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.5.1] - November 2026
+
+### Changed
+- Official minimum supported Python version is now 3.11
+- Requires pydebuggerconfig>=3.14
+
+### Fixed
+- DSG-8114 fixed compatibility with updated pydebuggerconfig APIs
+
 ## [1.4.1] - July 2025
 
 ### Fixed

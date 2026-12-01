@@ -66,7 +66,7 @@ def get_kit_info(device):
         board.protocol = genx_tool
         board.transport = True
         board.transport_connected = True
-        board.config_read_from_board()
+        board.config_read_from_kit()
 
         kit_info["kitname"] = board.register_get("KITNAME").replace('\u0000', '')
         kit_info["device"] = board.register_get("DEVNAME").replace('\u0000', '')

@@ -46,12 +46,12 @@ def _get_kitname(serialnumber):
     :return: kit name
     """
     with board_config_manager(serialnumber_substring=serialnumber) as board_cfg:
-        board_cfg.config_read_from_board()
-        for register in board_cfg.specification_xml['board'].findall("./registers/register"):
+        board_cfg.config_read_from_kit()
+        for register in board_cfg.specification_xml['kit'].findall("./registers/register"):
             offset = int(register.attrib['offset'], 16)
             size = int(register.attrib['size'])
             if register.attrib['name'] == "KITNAME":
-                return ''.join(chr(i) for i in board_cfg.data_array['board'][offset:offset + size]).strip('\0')
+                return ''.join(chr(i) for i in board_cfg.data_array['kit'][offset:offset + size]).strip('\0')
     return ''
 
 def _edbg_config_request(field):
